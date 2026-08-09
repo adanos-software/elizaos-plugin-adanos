@@ -142,8 +142,15 @@ export function sanitizeApiData(value: unknown, depth = 0): JsonValue {
 		return value;
 	}
 	if (depth >= 5) return "[nested data omitted]";
-	if (Array.isArray(value))
-		return value.slice(0, 20).map((item) => sanitizeApiData(item, depth + 1));
+	if (Array.isArray(value)) {
+		const bounded = value
+			.slice(-20)
+			.map((item) => sanitizeApiData(item, depth + 1));
+		if (value.length > 20) {
+			return [`[${value.length - 20} earlier entries omitted]`, ...bounded];
+		}
+		return bounded;
+	}
 	if (!isRecord(value)) return "[unsupported data omitted]";
 
 	const clean: { [key: string]: JsonValue } = {};

@@ -98,7 +98,10 @@ describe("sanitizeApiData", () => {
 		expect(clean).toEqual({
 			ticker: "NVDA",
 			sentiment_score: 0.42,
-			history: Array.from({ length: 20 }, (_, index) => index),
+			history: [
+				"[10 earlier entries omitted]",
+				...Array.from({ length: 20 }, (_, index) => index + 10),
+			],
 		});
 	});
 });
