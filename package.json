@@ -1,0 +1,84 @@
+{
+  "name": "elizaos-plugin-adanos",
+  "version": "0.1.0",
+  "description": "Read-only Adanos stock and crypto market sentiment for elizaOS agents.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check src tests",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "elizaos",
+    "plugin",
+    "market-sentiment",
+    "stocks",
+    "crypto",
+    "alternative-data",
+    "adanos"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adanos-software/elizaos-plugin-adanos.git"
+  },
+  "homepage": "https://adanos.org/",
+  "bugs": {
+    "url": "https://github.com/adanos-software/elizaos-plugin-adanos/issues"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@elizaos/core": ">=2.0.3-beta.7 <3"
+  },
+  "peerDependenciesMeta": {
+    "@elizaos/core": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "finance-sentiment": "^2.7.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.6",
+    "@elizaos/core": "2.0.3-beta.7",
+    "@types/node": "^25.0.6",
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.0.0"
+  },
+  "elizaos": {
+    "plugin": {
+      "displayName": "Adanos Market Sentiment",
+      "category": "data"
+    }
+  },
+  "agentConfig": {
+    "pluginType": "elizaos:plugin:1.0.0",
+    "pluginParameters": {
+      "ADANOS_API_KEY": {
+        "type": "string",
+        "description": "Adanos API key created at https://adanos.org/register",
+        "required": true,
+        "sensitive": true
+      }
+    }
+  }
+}
