@@ -1,6 +1,6 @@
 # Adanos Market Sentiment for elizaOS
 
-Read-only [Adanos Market Sentiment API](https://adanos.org/) context for
+Read-only [Adanos Market Sentiment API](https://adanos.com/) context for
 elizaOS agents. The plugin adds one `ADANOS_MARKET_SENTIMENT` action for:
 
 - stock sentiment from Reddit, X / FinTwit, financial news, or Polymarket
@@ -25,7 +25,7 @@ Add the plugin to the agent and provide an API key:
 export ADANOS_API_KEY="your_adanos_api_key"
 ```
 
-Create a key at [adanos.org/register](https://adanos.org/register). API plans
+Create a key at [adanos.com/register](https://adanos.com/register). API plans
 support inclusive historical windows of up to 30 days for Free, 90 days for
 Hobby, and 365 days for Professional. The action accepts explicit `from` and
 `to` UTC dates and does not use the deprecated `days` shorthand.

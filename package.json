@@ -37,7 +37,7 @@
     "type": "git",
     "url": "git+https://github.com/adanos-software/elizaos-plugin-adanos.git"
   },
-  "homepage": "https://adanos.org/",
+  "homepage": "https://adanos.com/",
   "bugs": {
     "url": "https://github.com/adanos-software/elizaos-plugin-adanos/issues"
   },
@@ -75,7 +75,7 @@
     "pluginParameters": {
       "ADANOS_API_KEY": {
         "type": "string",
-        "description": "Adanos API key created at https://adanos.org/register",
+        "description": "Adanos API key created at https://adanos.com/register",
         "required": true,
         "sensitive": true
       }
